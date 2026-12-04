@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: icelatte-app
+  name: icelatte-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: icelatte-app
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: icelatte-app
+    spec:
+      containers:
+      - image: registry.gitlab.com/flaouve/discord-bot/icelatte:latest
+        name: icelatte
+        resources:
+          limits:
+            cpu: "100m"
+            memory: "128Mi"
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+        env:
+          - name: TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: icelatte-token-secret
+                key: ICELATTE-TOKEN
+          - name: DEBUG
+            valueFrom:
+              configMapKeyRef:
+                name: iclatte-env
+                key: DEBUG
+        volumeMounts:
+          - name: database
+            mountPath: /app/database/
+          
+      volumes:
+        - name: database
+          persistentVolumeClaim:
+            claimName: icelatte-pvc
+status: {}
