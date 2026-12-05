@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: game-panel-proxy
+  name: game-panel-proxy
+spec:
+  ports:
+    - name: 80-80
+      port: 80
+      protocol: TCP
+      targetPort: 80
+  selector:
+    app: game-panel-app
+  type: ClusterIP
+status:
+  loadBalancer: {}

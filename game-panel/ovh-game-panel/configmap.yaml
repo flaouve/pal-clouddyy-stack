@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  DOCKER_SOCKET: /var/run/docker.sock
+  DOMAIN: ovh-game-panel
+  GAMEPANEL_APP_ROOT: /home/rose/pal-clouddyy-stack/game-panel/ovh-game-panel
+  NODE_ENV: production
+  PORT: "3001"
+  TELEMETRY_ENABLED: "false"
+  TRUST_PROXY: "true"
+kind: ConfigMap
+metadata:
+  name: game-panel-env
