@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitlab-runner-config
+  labels:
+    app: gitlab-runner-app
+data:
+  config.toml: |
+    concurrent = 4
+    check_interval = 0
+
+    [session_server]
+      session_timeout = 1800
+
+    [[runners]]
+      name = "pal-runner"
+      url = "https://gitlab.com"
+      token = "__RUNNER_TOKEN__"
+      executor = "kubernetes"
+      request_concurrency = 4
+      [runners.kubernetes]
+        namespace = "default"
+        image = "alpine:latest"
+        privileged = false
+        poll_timeout = 180

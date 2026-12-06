@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitlab-runner-app
+  labels:
+    app: gitlab-runner-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gitlab-runner-app
+  template:
+    metadata:
+      labels:
+        app: gitlab-runner-app
+    spec:
+      serviceAccountName: gitlab-runner
+      containers:
+        - name: gitlab-runner
+          image: docker.io/gitlab/gitlab-runner:latest
+          command:
+            - /bin/sh
+            - -c
+            - |
+              sed "s|__RUNNER_TOKEN__|${RUNNER_TOKEN}|g" /etc/gitlab-runner-template/config.toml > /etc/gitlab-runner/config.toml
+              exec gitlab-runner run --config /etc/gitlab-runner/config.toml
+          env:
+            - name: TZ
+              value: Europe/Istanbul
+            - name: RUNNER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gitlab-runner-secret
+                  key: RUNNER_TOKEN
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: runner-config-template
+              mountPath: /etc/gitlab-runner-template
+              readOnly: true
+            - name: runner-config
+              mountPath: /etc/gitlab-runner
+      volumes:
+        - name: runner-config-template
+          configMap:
+            name: gitlab-runner-config
+        - name: runner-config
+          emptyDir: {}

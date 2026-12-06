@@ -17,7 +17,7 @@ spec:
         app: game-panel-app
     spec:
       containers:
-        - image: localhost/ovh-game-panel:local
+        - image: registry.gitlab.com/flaouve/pal-clouddyy-stack/ovh-game-panel
           imagePullPolicy: Never
           name: ovh-game-panel
           resources:
