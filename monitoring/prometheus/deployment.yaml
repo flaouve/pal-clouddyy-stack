@@ -15,6 +15,8 @@ spec:
       labels:
         app: prometheus-app
     spec:
+      securityContext:
+        fsGroup: 65534
       containers:
         - image: docker.io/prom/prometheus:latest
           name: prometheus
