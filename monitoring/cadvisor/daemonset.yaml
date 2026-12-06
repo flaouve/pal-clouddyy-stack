@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: cadvisor-app
+  labels:
+    app: cadvisor-app
+spec:
+  selector:
+    matchLabels:
+      app: cadvisor-app
+  template:
+    metadata:
+      labels:
+        app: cadvisor-app
+    spec:
+      containers:
+        - name: cadvisor
+          image: gcr.io/cadvisor/cadvisor:latest
+          args:
+            - --containerd=/run/k3s/containerd/containerd.sock
+            - --containerd-namespace=k8s.io
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: rootfs
+              mountPath: /rootfs
+              readOnly: true
+            - name: sys
+              mountPath: /sys
+              readOnly: true
+            - name: machine-id
+              mountPath: /etc/machine-id
+              readOnly: true
+            - name: cgroup
+              mountPath: /sys/fs/cgroup
+              readOnly: true
+            - name: containerd-sock
+              mountPath: /run/k3s/containerd/containerd.sock
+              readOnly: true
+            - name: disk
+              mountPath: /dev/disk
+              readOnly: true
+            - name: kmsg
+              mountPath: /dev/kmsg
+      volumes:
+        - name: rootfs
+          hostPath:
+            path: /
+        - name: sys
+          hostPath:
+            path: /sys
+        - name: machine-id
+          hostPath:
+            path: /etc/machine-id
+        - name: cgroup
+          hostPath:
+            path: /sys/fs/cgroup
+        - name: containerd-sock
+          hostPath:
+            path: /run/k3s/containerd/containerd.sock
+        - name: disk
+          hostPath:
+            path: /dev/disk
+        - name: kmsg
+          hostPath:
+            path: /dev/kmsg
