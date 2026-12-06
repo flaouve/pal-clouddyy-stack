@@ -18,7 +18,6 @@ spec:
     spec:
       containers:
         - image: registry.gitlab.com/flaouve/pal-clouddyy-stack/ovh-game-panel
-          imagePullPolicy: Never
           name: ovh-game-panel
           resources:
             requests:
