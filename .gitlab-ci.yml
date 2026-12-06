@@ -1,0 +1,27 @@
+stages:
+  - build
+
+build-ovh-game-panel:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_NAME: "$CI_REGISTRY_IMAGE/ovh-game-panel"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - |
+      docker build --pull \
+        -t "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA" \
+        -t "$IMAGE_NAME:latest" \
+        -f game-panel/ovh-game-panel/images/Dockerfile \
+        game-panel/ovh-game-panel/images
+    - docker push "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
+    - docker push "$IMAGE_NAME:latest"
+  rules:
+    - changes:
+        - game-panel/ovh-game-panel/images/Dockerfile
+        - game-panel/ovh-game-panel/images/entrypoint.sh
+        - game-panel/ovh-game-panel/images/nginx.conf

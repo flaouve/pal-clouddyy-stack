@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  GF_SERVER_ROOT_URL: https://monitoring.flaouve.dev
+
+kind: ConfigMap
+metadata:
+  name: grafana-env

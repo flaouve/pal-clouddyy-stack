@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: game-panel-app
+  name: game-panel-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: game-panel-app
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: game-panel-app
+    spec:
+      containers:
+        - image: localhost/ovh-game-panel:local
+          imagePullPolicy: Never
+          name: ovh-game-panel
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: ovh-panel-data
+              mountPath: /data
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+            - name: game-panel-servers
+              mountPath: /home/rose/pal-clouddyy-stack/game-panel/ovh-game-panel/servers
+          env:
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: game-panel-secret
+                  key: ADMIN_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: game-panel-secret
+                  key: JWT_SECRET
+            - name: ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: game-panel-secret
+                  key: ADMIN_USERNAME
+            - name: DOCKER_SOCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: DOCKER_SOCKET
+            - name: DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: DOMAIN
+            - name: GAMEPANEL_APP_ROOT
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: GAMEPANEL_APP_ROOT
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: NODE_ENV
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: PORT
+            - name: TELEMETRY_ENABLED
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: TELEMETRY_ENABLED
+            - name: TRUST_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  name: game-panel-env
+                  key: TRUST_PROXY
+      volumes:
+        - name: ovh-panel-data
+          persistentVolumeClaim:
+            claimName: game-panel-data-pvc
+        - name: docker-sock
+          hostPath:
+            path: /run/podman/podman.sock
+            type: Socket
+        - name: game-panel-servers
+          hostPath:
+            path: /home/rose/pal-clouddyy-stack/game-panel/ovh-game-panel/servers
+            type: DirectoryOrCreate
+
+status: {}
