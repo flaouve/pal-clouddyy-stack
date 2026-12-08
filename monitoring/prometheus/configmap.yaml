@@ -15,7 +15,7 @@ data:
         static_configs:
           - targets: ["localhost:9090"]
 
-      - job_name: "node_exporter"
+      - job_name: "iris"
         static_configs:
           - targets: ["152.53.153.29:9100"]
 
