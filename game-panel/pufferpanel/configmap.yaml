@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pufferpanel-env
+  namespace: default
+data:
+  PUFFER_LOGS: "/var/log/pufferpanel"
+  PUFFER_WEB_HOST: "0.0.0.0:8080"
+  PUFFER_PANEL_SETTINGS_MASTERURL: "https://panel.flaouve.dev"
+  PUFFER_PANEL_DATABASE_DIALECT: "sqlite3"
+  PUFFER_PANEL_DATABASE_URL: "file:/etc/pufferpanel/pufferpanel.db?cache=shared"
+  PUFFER_DOCKER_ROOT: "/var/lib/pufferpanel"
+  PUFFER_DOCKER_DISALLOWHOST: "true"
