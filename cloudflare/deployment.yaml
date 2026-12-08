@@ -15,24 +15,26 @@ spec:
       labels:
         app: cloudflared
     spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
-      - image: docker.io/cloudflare/cloudflared:latest
-        name: cloudflared
-        args:
-          - tunnel
-          - --no-autoupdate
-          - run
-        resources:
-          limits:
-            memory: "128Mi"
-            cpu: "100m"
-          requests:
-            memory: "64Mi"
-            cpu: "50m"
-        env:
-          - name: TUNNEL_TOKEN
-            valueFrom:
-              secretKeyRef:
-                name: cloudflare-tunneld-secret
-                key: TUNNEL_TOKEN
+        - image: docker.io/cloudflare/cloudflared:latest
+          name: cloudflared
+          args:
+            - tunnel
+            - --no-autoupdate
+            - run
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+          env:
+            - name: TUNNEL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudflare-tunneld-secret
+                  key: TUNNEL_TOKEN
 status: {}
