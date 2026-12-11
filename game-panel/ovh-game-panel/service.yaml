@@ -2,8 +2,8 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: game-panel-proxy
-  name: game-panel-proxy
+    app: ovh-game-panel-proxy
+  name: ovh-game-panel-proxy
 spec:
   ports:
     - name: 80-80
@@ -11,7 +11,7 @@ spec:
       protocol: TCP
       targetPort: 80
   selector:
-    app: game-panel-app
+    app: ovh-game-panel-app
   type: ClusterIP
 status:
   loadBalancer: {}
