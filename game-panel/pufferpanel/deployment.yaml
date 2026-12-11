@@ -17,30 +17,24 @@ spec:
       labels:
         app: pufferpanel
     spec:
-      initContainers:
-        - name: init-admin-user
-          image: docker.io/pufferpanel/pufferpanel:latest
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              BIN="/pufferpanel/pufferpanel"
-              [ -f "/pufferpanel/bin/pufferpanel" ] && BIN="/pufferpanel/bin/pufferpanel"
-              $BIN user add \
-                --name "$ADMIN_USERNAME" \
-                --email "$ADMIN_EMAIL" \
-                --password "$ADMIN_PASSWORD" \
-                --admin || true
-          envFrom:
-            - configMapRef:
-                name: pufferpanel-env
-            - secretRef:
-                name: pufferpanel-secret
-          volumeMounts:
-            - name: pufferpanel-config
-              mountPath: /etc/pufferpanel
       containers:
         - name: pufferpanel
           image: docker.io/pufferpanel/pufferpanel:latest
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - "/bin/sh"
+                  - "-c"
+                  - |
+                    sleep 5
+                    BIN="/pufferpanel/pufferpanel"
+                    [ -f "/pufferpanel/bin/pufferpanel" ] && BIN="/pufferpanel/bin/pufferpanel"
+                    $BIN user add \
+                      --name "$ADMIN_USERNAME" \
+                      --email "$ADMIN_EMAIL" \
+                      --password "$ADMIN_PASSWORD" \
+                      --admin || true
           ports:
             - containerPort: 8080
               name: http
