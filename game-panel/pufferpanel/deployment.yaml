@@ -20,21 +20,19 @@ spec:
       containers:
         - name: pufferpanel
           image: docker.io/pufferpanel/pufferpanel:latest
-          lifecycle:
-            postStart:
-              exec:
-                command:
-                  - "/bin/sh"
-                  - "-c"
-                  - |
-                    sleep 5
-                    BIN="/pufferpanel/pufferpanel"
-                    [ -f "/pufferpanel/bin/pufferpanel" ] && BIN="/pufferpanel/bin/pufferpanel"
-                    $BIN user add \
-                      --name "$ADMIN_USERNAME" \
-                      --email "$ADMIN_EMAIL" \
-                      --password "$ADMIN_PASSWORD" \
-                      --admin || true
+        lifecycle:
+          postStart:
+            exec:
+              command:
+                - "/bin/sh"
+                - "-c"
+                - |
+                  sleep 5
+                  /pufferpanel/bin/pufferpanel user add \
+                    --name "$ADMIN_USERNAME" \
+                    --email "$ADMIN_EMAIL" \
+                    --password "$ADMIN_PASSWORD" \
+                    --admin || true
           ports:
             - containerPort: 8080
               name: http
