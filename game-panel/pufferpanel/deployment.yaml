@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pufferpanel
+  namespace: default
+  labels:
+    app: pufferpanel
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: pufferpanel
+  template:
+    metadata:
+      labels:
+        app: pufferpanel
+    spec:
+      containers:
+        - name: pufferpanel
+          image: docker.io/pufferpanel/pufferpanel:latest
+          ports:
+            - containerPort: 8080
+              name: http
+            - containerPort: 5657
+              name: sftp
+          envFrom:
+            - configMapRef:
+                name: pufferpanel-env
+            - secretRef:
+                name: pufferpanel-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          volumeMounts:
+            - name: pufferpanel-config
+              mountPath: /etc/pufferpanel
+            - name: pufferpanel-data
+              mountPath: /var/lib/pufferpanel
+            - name: podman-sock
+              mountPath: /var/run/docker.sock
+      volumes:
+        - name: pufferpanel-config
+          persistentVolumeClaim:
+            claimName: pufferpanel-config-pvc
+        - name: pufferpanel-data
+          hostPath:
+            path: /var/lib/pufferpanel
+            type: DirectoryOrCreate
+        - name: podman-sock
+          hostPath:
+            path: /run/podman/podman.sock
+            type: Socket
