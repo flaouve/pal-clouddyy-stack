@@ -2,19 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: game-panel-app
-  name: game-panel-app
+    app: ovh-game-panel-app
+  name: ovh-game-panel-app
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: game-panel-app
+      app: ovh-game-panel-app
   strategy:
     type: Recreate
   template:
     metadata:
       labels:
-        app: game-panel-app
+        app: ovh-game-panel-app
     spec:
       containers:
         - image: registry.gitlab.com/flaouve/pal-clouddyy-stack/ovh-game-panel
