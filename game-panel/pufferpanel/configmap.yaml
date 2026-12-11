@@ -9,5 +9,4 @@ data:
   PUFFER_PANEL_SETTINGS_MASTERURL: "https://game-panel.flaouve.dev"
   PUFFER_PANEL_DATABASE_DIALECT: "sqlite3"
   PUFFER_PANEL_DATABASE_URL: "file:/etc/pufferpanel/pufferpanel.db?cache=shared"
-  PUFFER_DOCKER_ROOT: "/var/lib/pufferpanel"
   PUFFER_DOCKER_DISALLOWHOST: "true"
