@@ -1,0 +1,16 @@
+services:
+  agy:
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - agy_gemini_data:/root/.gemini
+      - workspace:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+
+volumes:
+  agy_gemini_data:
+  workspace:

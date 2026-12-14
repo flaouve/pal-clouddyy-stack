@@ -1,0 +1,15 @@
+FROM quay.io/fedora/fedora-minimal:44
+
+RUN dnf upgrade --refresh -y && \
+dnf install -y gzip tar curl && \
+dnf clean all 
+
+RUN curl https://mise.run | bash && \
+echo "eval \"\$(/root/.local/bin/mise activate bash)\"" >> ~/.bashrc && source ~/.bashrc
+
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash && \
+echo 'export PATH="/root/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+
+WORKDIR /workspace
+
+CMD [ "agy", "remote-control", "start" ]
