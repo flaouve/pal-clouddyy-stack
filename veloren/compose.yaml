@@ -1,0 +1,22 @@
+services:
+  game-server:
+    image: registry.gitlab.com/veloren/veloren/server-cli:nightly
+    stdin_open: true
+    tty: true
+    container_name: veloren-server
+    ports:
+      - "14004:14004/tcp" # game
+      - "14005:14005/tcp" # web port
+      - "14006:14006/udp" # server quary
+    restart: unless-stopped
+    volumes:
+        - "veloren-userdata:/opt/userdata"
+    environment:
+        - RUST_LOG=debug,common::net=info
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: "2000M"
+volumes:
+  veloren-userdata:
