@@ -8,7 +8,7 @@ services:
     security_opt:
       - label=disable
     ports:
-      - "${TAILSCALE_IP:-100.103.209.71}:8888:8888"
+      - "${TAILSCALE_IP:-100.120.115.127}:8888:8888"
     volumes:
       - notebooks:/workspace:z
       - jupyter_config:/home/dev/.jupyter:rw,z
