@@ -3,14 +3,21 @@ FROM debian:trixie-slim
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
-&& apt-get install -y --no-install-recommends \
-openssh-server \
-git \
-ca-certificates \
-curl \
-tmux \
-&& mkdir -p /var/run/sshd \
-&& rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends \
+    openssh-server \
+    git \
+    ca-certificates \
+    curl \
+    wget \
+    tmux \
+    && mkdir -p /var/run/sshd \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -s /bin/bash dev \
+    && mkdir -p /home/dev/.ssh \
+    && chmod 700 /home/dev/.ssh \
+    && chown -R dev:dev /home/dev/.ssh \
+    && printf "PasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nPermitRootLogin no\n" > /etc/ssh/sshd_config.d/99-key-only.conf
 
 EXPOSE 2222
 CMD ["/usr/sbin/sshd", "-D", "-p", "2222"]

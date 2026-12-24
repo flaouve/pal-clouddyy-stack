@@ -1,27 +1,31 @@
 services:
   dev-workspace:
-      build:
-        context: .
-        dockerfile: Containerfile
-      container_name: dev-workspace
-      restart: unless-stopped
-      ports:
-        - "${TAILSCALE_IP}:2222:2222"
-      volumes:
-        - workspace:/workspace:z
-        - ssh_host_keys:/etc/ssh/host_keys
-        - authorized_keys:/home/dev/.ssh/authorized_keys:ro
-      pids_limit: 512
-      deploy:
-        resources:
-          limits:
-            cpus: "2.0"
-            memory: 4G
-          reservations:
-            cpus: "0.5"
-            memory: 512M
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: dev-workspace
+    restart: unless-stopped
+    security_opt:
+      - label=disable
+    ports:
+      - "${TAILSCALE_IP:-100.120.115.127}:2222:2222"
+    volumes:
+      - workspace:/workspace:z
+      - ssh_host_keys:/etc/ssh/host_keys:z
+      - ssh:/home/dev/.ssh/:rw,z
+      - config:/home/dev/.config/:rw,z
+    pids_limit: 512
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
 
 volumes:
   ssh_host_keys:
-  authorzied_keys:
+  ssh:
   workspace:
+  config:
