@@ -1,0 +1,31 @@
+services:
+  jupyter-lab:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: jupyter-lab
+    restart: unless-stopped
+    security_opt:
+      - label=disable
+    ports:
+      - "${TAILSCALE_IP:-127.0.0.1}:8888:8888"
+    volumes:
+      - notebooks:/workspace:z
+      - jupyter_config:/home/dev/.jupyter:rw,z
+      - jupyter_data:/home/dev/.local/share/jupyter:rw,z
+      - config:/home/dev/.config:rw,z
+    pids_limit: 512
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+volumes:
+  notebooks:
+  jupyter_config:
+  jupyter_data:
+  config:
