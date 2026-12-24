@@ -1,0 +1,16 @@
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+&& apt-get install -y --no-install-recommends \
+openssh-server \
+git \
+ca-certificates \
+curl \
+tmux \
+&& mkdir -p /var/run/sshd \
+&& rm -rf /var/lib/apt/lists/*
+
+EXPOSE 2222
+CMD ["/usr/sbin/sshd", "-D", "-p", "2222"]
