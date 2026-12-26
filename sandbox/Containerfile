@@ -1,15 +1,27 @@
 FROM quay.io/fedora/fedora-minimal:44
 
-RUN dnf upgrade --refresh -y && \
-dnf install -y gzip tar curl && \
-dnf clean all 
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PATH="/root/.local/bin:$PATH"
 
-RUN curl https://mise.run | bash && \
-echo "eval \"\$(/root/.local/bin/mise activate bash)\"" >> ~/.bashrc && source ~/.bashrc
+RUN dnf upgrade --refresh -y && \
+    dnf install -y --allowerasing \
+    procps-ng findutils diffutils patch which less file gawk sed grep \
+    ca-certificates iproute \
+    curl wget tar gzip xz bzip2 unzip zip \
+    git git-lfs gh glab openssh-clients gnupg2 \
+    ripgrep fd-find jq tree sqlite \
+    gcc gcc-c++ make pkgconf-pkg-config rpm-build \
+    python3 python3-pip python3-devel uv \
+    nodejs24 nodejs24-npm pnpm typescript golang rust cargo && \
+    git lfs install --skip-repo && \
+    dnf clean all
 
 RUN curl -fsSL https://antigravity.google/cli/install.sh | bash && \
-echo 'export PATH="/root/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+    echo 'export PATH="/root/.local/bin:$PATH"' >> /root/.bashrc
+
+RUN git lfs install --skip-repo
 
 WORKDIR /workspace
 
-CMD [ "agy", "remote-control", "start" ]
+CMD ["agy", "remote-control", "start"]
