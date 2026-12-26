@@ -13,7 +13,7 @@ RUN dnf upgrade --refresh -y && \
     ripgrep fd-find jq tree sqlite \
     gcc gcc-c++ make pkgconf-pkg-config rpm-build \
     python3 python3-pip python3-devel uv \
-    nodejs24 nodejs24-npm pnpm typescript golang rust cargo && \
+    nodejs24 nodejs24-npm pnpm typescript golang rust cargo \
     podman-remote && \
     git lfs install --skip-repo && \
     dnf clean all
