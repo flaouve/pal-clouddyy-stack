@@ -18,6 +18,7 @@ spec:
     spec:
       containers:
         - image: ghcr.io/flaouve/ovh-game-panel/backend:latest
+          imagePullPolicy: Always
           name: backend
           ports:
             - containerPort: 3001
@@ -118,6 +119,7 @@ spec:
                   name: pal-game-panel-env
                   key: TRUST_PROXY
         - image: ghcr.io/flaouve/ovh-game-panel/frontend:latest
+          imagePullPolicy: Always
           name: frontend
           ports:
             - containerPort: 8080
