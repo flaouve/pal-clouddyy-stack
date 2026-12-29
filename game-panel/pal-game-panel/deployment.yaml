@@ -17,7 +17,7 @@ spec:
         app: pal-game-panel-app
     spec:
       containers:
-        - image: ghcr.io/flaouve/ovh-game-panel/backend:1.10.0
+        - image: ghcr.io/flaouve/ovh-game-panel/backend:latest
           name: backend
           ports:
             - containerPort: 3001
@@ -117,7 +117,7 @@ spec:
                 configMapKeyRef:
                   name: pal-game-panel-env
                   key: TRUST_PROXY
-        - image: ghcr.io/flaouve/ovh-game-panel/frontend:1.10.0
+        - image: ghcr.io/flaouve/ovh-game-panel/frontend:latest
           name: frontend
           ports:
             - containerPort: 8080
