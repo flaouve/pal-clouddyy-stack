@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pal-game-panel-env
+data:
+  COMPOSE_PROJECT_NAME: pal-game-panel
+  CONTAINER_RUNTIME: auto
+  DOCKER_SOCKET: /var/run/docker.sock
+  DOMAIN: game-panel.flaouve.dev
+  GAMEPANEL_APP_ROOT: /home/rose/pal-clouddyy-stack/game-panel/pal-game-panel
+  GAMEPANEL_GAMES_NETWORK: gamepanel-games
+  GAMEPANEL_REPOSITORY_URL: https://github.com/flaouve/ovh-game-panel.git
+  NODE_ENV: production
+  PORT: "3001"
+  SELINUX_MODE: auto
+  SELINUX_RELABEL: shared
+  TELEMETRY_ENABLED: "false"
+  TRUST_PROXY: "1"

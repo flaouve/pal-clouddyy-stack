@@ -1,0 +1,150 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: pal-game-panel-app
+  name: pal-game-panel-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pal-game-panel-app
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: pal-game-panel-app
+    spec:
+      containers:
+        - image: ghcr.io/flaouve/ovh-game-panel/backend:1.10.0
+          name: backend
+          ports:
+            - containerPort: 3001
+              name: api
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: pal-panel-data
+              mountPath: /data
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+            - name: game-panel-servers
+              mountPath: /home/rose/pal-clouddyy-stack/game-panel/pal-game-panel/servers
+          env:
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pal-game-panel-secret
+                  key: ADMIN_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: pal-game-panel-secret
+                  key: JWT_SECRET
+            - name: ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pal-game-panel-secret
+                  key: ADMIN_USERNAME
+            - name: COMPOSE_PROJECT_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: COMPOSE_PROJECT_NAME
+            - name: CONTAINER_RUNTIME
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: CONTAINER_RUNTIME
+            - name: DOCKER_SOCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: DOCKER_SOCKET
+            - name: DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: DOMAIN
+            - name: GAMEPANEL_APP_ROOT
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: GAMEPANEL_APP_ROOT
+            - name: GAMEPANEL_GAMES_NETWORK
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: GAMEPANEL_GAMES_NETWORK
+            - name: GAMEPANEL_REPOSITORY_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: GAMEPANEL_REPOSITORY_URL
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: NODE_ENV
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: PORT
+            - name: SELINUX_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: SELINUX_MODE
+            - name: SELINUX_RELABEL
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: SELINUX_RELABEL
+            - name: TELEMETRY_ENABLED
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: TELEMETRY_ENABLED
+            - name: TRUST_PROXY
+              valueFrom:
+                configMapKeyRef:
+                  name: pal-game-panel-env
+                  key: TRUST_PROXY
+        - image: ghcr.io/flaouve/ovh-game-panel/frontend:1.10.0
+          name: frontend
+          ports:
+            - containerPort: 8080
+              name: http
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: pal-game-panel-nginx
+        - name: pal-panel-data
+          persistentVolumeClaim:
+            claimName: pal-game-panel-data-pvc
+        - name: docker-sock
+          hostPath:
+            path: /run/user/1000/podman/podman.sock
+            type: Socket
+        - name: game-panel-servers
+          hostPath:
+            path: /home/rose/pal-clouddyy-stack/game-panel/pal-game-panel/servers
+            type: DirectoryOrCreate
